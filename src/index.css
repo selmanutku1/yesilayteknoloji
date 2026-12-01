@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --color-yesilay-deep: #04241C;
+  --color-yesilay-forest: #083A2C;
+  --color-yesilay-emerald: #1BD66B;
+  --color-yesilay-bright: #22E575;
+  --color-yesilay-mint: #EBF7F0;
+  --color-yesilay-surface: #F6FAF7;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #0D211B;
+    background-color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   Interactive Magnetic Micro-Pull & Spotlight Sheen System
+   Compositor-only (transform + opacity), <= 200ms settling curve.
+   ============================================================================ */
+
+/* Tactile spring motion & pointer-tracked luminous sheen across buttons & CTAs */
+@media (hover: hover) and (pointer: fine) {
+  button,
+  a[href] {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  button:not([data-no-magnet]):not(:disabled),
+  a[href]:not([data-no-magnet]) {
+    position: relative;
+  }
+
+  /* Magnetic pull + luminous hover sheen for pill / bordered action buttons */
+  button:not([data-no-magnet]):not(:disabled)[class*="rounded-full"],
+  a[href]:not([data-no-magnet])[class*="rounded-full"],
+  button:not([data-no-magnet]):not(:disabled)[class*="rounded-xl"],
+  a[href]:not([data-no-magnet])[class*="rounded-xl"],
+  button:not([data-no-magnet]):not(:disabled)[class*="rounded-lg"],
+  a[href]:not([data-no-magnet])[class*="rounded-lg"] {
+    overflow: hidden;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+    transition:
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  button:not([data-no-magnet]):not(:disabled)[class*="rounded-full"]:active,
+  a[href]:not([data-no-magnet])[class*="rounded-full"]:active,
+  button:not([data-no-magnet]):not(:disabled)[class*="rounded-xl"]:active,
+  a[href]:not([data-no-magnet])[class*="rounded-xl"]:active,
+  button:not([data-no-magnet]):not(:disabled)[class*="rounded-lg"]:active,
+  a[href]:not([data-no-magnet])[class*="rounded-lg"]:active {
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(0.97);
+  }
+
+  button:not([data-no-magnet]):not(:disabled)[class*="rounded-full"]::before,
+  a[href]:not([data-no-magnet])[class*="rounded-full"]::before,
+  button:not([data-no-magnet]):not(:disabled)[class*="rounded-xl"]::before,
+  a[href]:not([data-no-magnet])[class*="rounded-xl"]::before,
+  button:not([data-no-magnet]):not(:disabled)[class*="rounded-lg"]::before,
+  a[href]:not([data-no-magnet])[class*="rounded-lg"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      110px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(34, 229, 117, 0.14) 45%,
+      transparent 72%
+    );
+    transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  button[data-pointer-active="true"]:not([data-no-magnet]):not(:disabled)[class*="rounded-full"]::before,
+  a[data-pointer-active="true"][href]:not([data-no-magnet])[class*="rounded-full"]::before,
+  button[data-pointer-active="true"]:not([data-no-magnet]):not(:disabled)[class*="rounded-xl"]::before,
+  a[data-pointer-active="true"][href]:not([data-no-magnet])[class*="rounded-xl"]::before,
+  button[data-pointer-active="true"]:not([data-no-magnet]):not(:disabled)[class*="rounded-lg"]::before,
+  a[data-pointer-active="true"][href]:not([data-no-magnet])[class*="rounded-lg"]::before {
+    opacity: 1;
+  }
+
+  /* Subtle pointer-tracked surface spotlight on product/service cards */
+  article {
+    position: relative;
+  }
+
+  article::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(34, 229, 117, 0.11) 0%,
+      rgba(14, 122, 67, 0.03) 45%,
+      transparent 72%
+    );
+    transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  article[data-pointer-active="true"]::after {
+    opacity: 1;
+  }
+
+  /* ==========================================================================
+     Site-Wide Focus-Spotlight Grid & Living Tile Dynamics
+     Matches the interactive spotlight feel of the İşbirliklerimiz hub:
+     hovered item elevates with emerald ring & icon flip; siblings softly dim.
+     ========================================================================== */
+  .interactive-spotlight-grid .interactive-spotlight-card {
+    transition:
+      transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .interactive-spotlight-grid:has(.interactive-spotlight-card:hover) .interactive-spotlight-card:not(:hover),
+  .interactive-spotlight-grid:has(.interactive-spotlight-card:focus-visible) .interactive-spotlight-card:not(:focus-visible) {
+    opacity: 0.62;
+    transform: scale(0.992);
+  }
+
+  .interactive-spotlight-grid .interactive-spotlight-card:hover,
+  .interactive-spotlight-grid .interactive-spotlight-card:focus-visible {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(14, 122, 67, 0.48);
+    box-shadow:
+      0 20px 44px rgba(4, 36, 28, 0.1),
+      0 0 0 1px rgba(14, 122, 67, 0.14);
+  }
+
+  /* Dark-emerald icon badge flip on card hover/focus */
+  .interactive-icon-badge {
+    transition:
+      background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .interactive-spotlight-card:hover .interactive-icon-badge,
+  .interactive-spotlight-card:focus-visible .interactive-icon-badge,
+  .group:hover > .interactive-icon-badge {
+    background-color: #04241c !important;
+    color: #22e575 !important;
+    border-color: #04241c !important;
+    transform: scale(1.06);
+  }
+
+  .interactive-spotlight-card:hover .interactive-icon-badge svg,
+  .interactive-spotlight-card:focus-visible .interactive-icon-badge svg {
+    color: #22e575 !important;
+  }
+
+  /* Nested tactile sub-tiles inside architectural panels */
+  .interactive-subtile {
+    transition:
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .interactive-subtile:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: rgba(14, 122, 67, 0.35);
+    background-color: #ffffff;
+    box-shadow: 0 10px 24px rgba(4, 36, 28, 0.07);
+  }
+}
+
+/* Smooth page & tab entrance transitions */
+@keyframes page-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tab-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-tab-enter {
+  animation: tab-enter 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes partner-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-partner-marquee {
+  display: flex;
+  width: max-content;
+  animation: partner-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.partner-marquee-wrap:hover .animate-partner-marquee,
+.partner-marquee-wrap:focus-within .animate-partner-marquee,
+.animate-partner-marquee.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes bys-flow {
+  0% {
+    stroke-dashoffset: 32;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-bys-flow {
+  animation: bys-flow 1.3s linear infinite;
+}
+
+@keyframes bys-radar {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.animate-bys-radar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bys-radar 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-partner-marquee,
+  .animate-page-enter,
+  .animate-tab-enter,
+  .animate-bys-flow,
+  .animate-bys-radar {
+    animation: none;
+  }
+
+  .bys-motion-orb {
+    display: none;
+  }
+}

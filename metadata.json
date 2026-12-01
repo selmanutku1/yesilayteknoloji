@@ -1,0 +1,6 @@
+{
+  "name": "Yeşilay Teknoloji A.Ş.",
+  "description": "Yeşilay Teknoloji A.Ş. kurumsal web sitesi — İnsan odaklı teknolojilerle daha sağlıklı, bilinçli ve güçlü bir toplum için dijital çözümler.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
