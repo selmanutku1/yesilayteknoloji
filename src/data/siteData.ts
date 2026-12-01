@@ -1091,7 +1091,7 @@ export const OFFICES: OfficeLocation[] = [
     district: 'Fatih / İSTANBUL',
     phone: '444 1920',
     shortCode: '192',
-    hours: 'Pazartesi – Cuma · 09:00 – 18:00',
+    hours: 'Pazartesi – Cuma · 08:00 – 17:00',
     coordinatesLabel: '41.0168° K, 28.9834° D',
   },
 ];

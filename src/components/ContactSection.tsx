@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Clock, Copy, Hash, MapPin, Phone, Send, X } from 'lucide-react';
-import { OFFICES } from '../data/siteData';
+import { Check, Send, X } from 'lucide-react';
 
 interface ContactSectionProps {
   prefilledSubject: string;
@@ -20,6 +19,24 @@ const SUBJECT_OPTIONS = [
   'Ürün Demosu / Kurumsal İş Birliği',
 ];
 
+const INQUIRY_STEPS = [
+  {
+    number: '01',
+    title: 'Kapsam Değerlendirmesi',
+    description: 'Paylaştığınız proje ve iş birliği talebi ilgili teknik ekiplerimizce incelenir.',
+  },
+  {
+    number: '02',
+    title: 'Uzman Ekip Geri Dönüşü',
+    description: 'İlgili birimimiz talebinizi değerlendirerek en kısa sürede sizinle iletişime geçer.',
+  },
+  {
+    number: '03',
+    title: 'Keşif ve Yol Haritası',
+    description: 'Kurumunuzun ihtiyaçlarına özel teknik mimari ve uygulama planı oluşturulur.',
+  },
+];
+
 export const ContactSection: React.FC<ContactSectionProps> = ({
   prefilledSubject,
   onNotify,
@@ -34,8 +51,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [kvkkModalOpen, setKvkkModalOpen] = useState(false);
   const [error, setError] = useState('');
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
-
-  const activeOffice = OFFICES[0];
 
   useEffect(() => {
     if (!prefilledSubject) return;
@@ -54,15 +69,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     }
     setSubmittedRef(null);
   }, [prefilledSubject]);
-
-  const handleCopy = async (text: string, label: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      onNotify(`${label} panoya kopyalandı.`);
-    } catch {
-      onNotify(`${label}: ${text}`);
-    }
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -98,91 +104,42 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   return (
-    <section id="iletisim" className="bg-white py-12 sm:py-20 lg:py-28">
+    <section id="iletisim" className="bg-white py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column: Corporate Offices & Quick Contact */}
+          {/* Left Column: Inquiry Intro & Process Steps */}
           <div className="lg:col-span-5">
-            <p className="text-[12.5px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[13px]">
-              İLETİŞİM VE PROJE TALEBİ
-            </p>
-            <h2 className="mt-2.5 font-display text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#0D211B] sm:mt-3 sm:text-[40px] [text-wrap:balance]">
-              Bir sonraki dijital projenizi birlikte planlayalım
-            </h2>
-            <p className="mt-3.5 text-[15px] leading-relaxed text-[#4C625A] sm:mt-4 sm:text-[15.5px]">
-              Dijital dönüşüm, sistem entegrasyonu veya kurumsal iş birliği talepleriniz için uzman ekibimizle doğrudan iletişime geçebilirsiniz.
-            </p>
+            <div className="text-center lg:text-left">
+              <p className="text-[12.5px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[13px]">
+                İLETİŞİM VE PROJE TALEBİ
+              </p>
+              <h2 className="mt-2.5 font-display text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#0D211B] sm:mt-3 sm:text-[40px] [text-wrap:balance]">
+                Bir sonraki dijital projenizi birlikte planlayalım
+              </h2>
+              <p className="mx-auto mt-3.5 max-w-xl text-[15px] leading-relaxed text-[#4C625A] sm:mt-4 sm:text-[15.5px] lg:mx-0">
+                Dijital dönüşüm, sistem entegrasyonu veya kurumsal iş birliği talepleriniz için uzman ekibimizle doğrudan iletişime geçebilirsiniz.
+              </p>
+            </div>
 
-            {/* Official Headquarters Contact Card */}
-            <div className="mt-6 rounded-2xl border border-emerald-950/10 bg-[#F7FAF8] p-5 sm:mt-8 sm:rounded-3xl sm:p-7">
-              <div className="text-[12px] font-semibold tracking-[0.06em] text-[#0E7A43] sm:text-[12.5px]">
-                {activeOffice.badge}
-              </div>
-              <h3 className="mt-1.5 font-display text-[17px] font-bold leading-snug text-[#0D211B] sm:text-[18px]">
-                {activeOffice.name}
-              </h3>
-
-              <div className="mt-5 space-y-4 text-[14px] text-[#30473F] sm:text-[14.5px]">
-                <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#0E7A43]" />
-                  <div className="leading-relaxed">
-                    <span className="font-semibold text-[#0D211B]">Adres: </span>
-                    <span>
-                      {activeOffice.address} {activeOffice.district}
-                    </span>
+            <div className="mx-auto mt-7 max-w-md divide-y divide-emerald-950/8 border-t border-emerald-950/10 sm:mt-9 lg:mx-0 lg:max-w-none">
+              {INQUIRY_STEPS.map((step) => (
+                <div
+                  key={step.number}
+                  className="flex flex-col items-center gap-2 py-4 text-center lg:flex-row lg:items-start lg:gap-4 lg:py-5 lg:text-left"
+                >
+                  <span className="font-display text-[13px] font-extrabold tracking-[0.08em] text-[#0E7A43] tabular-nums lg:mt-0.5">
+                    {step.number}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[15.5px] font-bold text-[#0D211B]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1 text-[14px] leading-relaxed text-[#4C625A]">
+                      {step.description}
+                    </p>
                   </div>
                 </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    <Phone className="h-4.5 w-4.5 shrink-0 text-[#0E7A43]" />
-                    <span>
-                      <span className="font-semibold text-[#0D211B]">Telefon: </span>
-                      <a
-                        href={`tel:${activeOffice.phone.replace(/\s+/g, '')}`}
-                        className="tabular-nums font-bold text-[#0E7A43] transition-colors hover:text-[#04241C]"
-                      >
-                        {activeOffice.phone}
-                      </a>
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(activeOffice.phone, 'Telefon numarası')}
-                    aria-label="Telefon numarasını kopyala"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-[12px] font-semibold text-[#0E7A43] transition-colors hover:bg-[#E4F5EB] cursor-pointer"
-                  >
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>Kopyala</span>
-                  </button>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    <Hash className="h-4.5 w-4.5 shrink-0 text-[#0E7A43]" />
-                    <span>
-                      <span className="font-semibold text-[#0D211B]">Kısa Kod: </span>
-                      <span className="tabular-nums font-bold text-[#0E7A43]">
-                        {activeOffice.shortCode}
-                      </span>
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(activeOffice.shortCode, 'Kısa kod')}
-                    aria-label="Kısa kodu kopyala"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-[12px] font-semibold text-[#0E7A43] transition-colors hover:bg-[#E4F5EB] cursor-pointer"
-                  >
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>Kopyala</span>
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Clock className="h-4.5 w-4.5 shrink-0 text-[#0E7A43]" />
-                  <span>{activeOffice.hours}</span>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
@@ -198,7 +155,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     Talebiniz Başarıyla İletildi
                   </h3>
                   <p className="mx-auto mt-2.5 max-w-md text-[15px] leading-relaxed text-[#4C625A]">
-                    İlgili uzman ekibimiz talebinizi değerlendirerek en geç 1 iş günü içerisinde sizinle iletişime geçecektir.
+                    İlgili uzman ekibimiz talebinizi değerlendirerek en kısa sürede sizinle iletişime geçecektir.
                   </p>
                   <div className="mt-4 text-[13.5px] font-bold text-[#0E7A43] tabular-nums">
                     Takip Numarası: {submittedRef}
@@ -213,7 +170,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                  <div>
+                  <div className="text-center sm:text-left">
                     <h3 className="font-display text-[20px] font-bold text-[#0D211B] sm:text-[22px]">
                       İletişim Formu
                     </h3>

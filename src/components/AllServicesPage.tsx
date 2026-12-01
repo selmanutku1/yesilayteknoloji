@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   BarChart3,
   Cloud,
@@ -17,7 +16,6 @@ import { PageHeaderSilhouette } from './PageHeaderSilhouette';
 import { ProjectVisualBanner, StorePlatformIcon } from './ProductVisuals';
 
 interface AllServicesPageProps {
-  onBackHome: () => void;
   onOpenService: (serviceId: string) => void;
   onOpenProduct: (productId: string) => void;
   onRequestProposal: (subject: string) => void;
@@ -48,7 +46,6 @@ const ServiceIcon: React.FC<{ iconKey: ServiceIconKey }> = ({ iconKey }) => {
 };
 
 export const AllServicesPage: React.FC<AllServicesPageProps> = ({
-  onBackHome,
   onOpenService,
   onOpenProduct,
   onRequestProposal,
@@ -59,27 +56,18 @@ export const AllServicesPage: React.FC<AllServicesPageProps> = ({
       <section className="relative overflow-hidden bg-[#04241C] pt-24 pb-12 text-white sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20">
         <PageHeaderSilhouette variant="services" />
         <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-emerald-100/75 sm:text-[13px]">
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="inline-flex items-center gap-1.5 font-medium text-emerald-100/85 transition-colors hover:text-[#22E575] cursor-pointer"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Anasayfa</span>
-            </button>
-            <span aria-hidden="true">/</span>
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[12.5px] text-emerald-100/75 sm:text-[13px] lg:justify-start">
             <span className="font-semibold text-[#22E575]">Tüm Hizmetler</span>
           </div>
 
-          <div className="mt-5 max-w-3xl sm:mt-6">
+          <div className="mx-auto mt-5 max-w-3xl text-center sm:mt-6 lg:mx-0 lg:text-left">
             <p className="text-[11.5px] font-semibold tracking-[0.16em] text-[#22E575] sm:text-[12.5px] sm:tracking-[0.18em]">
               YEŞİLAY TEKNOLOJİ A.Ş. · HİZMET KATALOĞU
             </p>
             <h1 className="mt-2.5 font-display text-[28px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:mt-3 sm:text-[42px] lg:text-[48px] [text-wrap:balance]">
               Tüm Hizmetlerimiz ve Dijital Ürün Ekosistemimiz
             </h1>
-            <p className="mt-3.5 max-w-2xl text-[15px] leading-[1.68] text-emerald-50/85 sm:mt-4 sm:text-[16.5px] sm:leading-[1.7]">
+            <p className="mx-auto mt-3.5 max-w-2xl text-[15px] leading-[1.68] text-emerald-50/85 sm:mt-4 sm:text-[16.5px] sm:leading-[1.7] lg:mx-0">
               Yazılım mühendisliğinden siber güvenliğe, bulut altyapılarından BT yönetişimine kadar 9 uzmanlık alanında uçtan uca kurumsal çözümler sunuyoruz.
             </p>
           </div>
@@ -89,7 +77,7 @@ export const AllServicesPage: React.FC<AllServicesPageProps> = ({
       {/* All 9 Services Grid */}
       <section className="bg-[#F6FAF7] py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:items-end sm:text-left">
             <div>
               <p className="text-[12px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[12.5px]">
                 9 UZMANLIK ALANI
@@ -151,7 +139,7 @@ export const AllServicesPage: React.FC<AllServicesPageProps> = ({
       {/* All 6 Flagship Products Directory */}
       <section className="bg-white py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <div className="max-w-2xl">
+          <div className="mx-auto max-w-2xl text-center sm:mx-0 sm:text-left">
             <p className="text-[12px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[12.5px]">
               ÜRÜNLERİMİZ
             </p>

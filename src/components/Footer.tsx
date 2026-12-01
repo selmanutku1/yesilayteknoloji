@@ -73,7 +73,7 @@ export const Footer: React.FC<FooterProps> = ({
       <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
         <div className="grid grid-cols-1 gap-9 sm:gap-12 lg:grid-cols-12">
           {/* Brand & Newsletter */}
-          <div className="lg:col-span-4">
+          <div className="flex flex-col items-center text-center lg:col-span-4 lg:items-start lg:text-left">
             <a
               href="#anasayfa"
               onClick={(e) => {
@@ -89,12 +89,12 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
 
             {/* Newsletter Subscription */}
-            <div className="mt-6">
+            <div className="mt-6 w-full max-w-sm">
               <div className="text-[12.5px] font-semibold tracking-[0.08em] text-[#22E575]">
                 TEKNOLOJİ BÜLTENİ
               </div>
               {subscribed ? (
-                <div className="mt-3 inline-flex items-center gap-2 text-[14px] font-medium text-[#22E575]">
+                <div className="mt-3 inline-flex items-center justify-center gap-2 text-[14px] font-medium text-[#22E575] lg:justify-start">
                   <Check className="h-4 w-4" />
                   <span>Bülten aboneliğiniz onaylandı.</span>
                 </div>
@@ -121,7 +121,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Mobile 2-Column Wrapper for Kurumsal + Hizmetlerimiz */}
-          <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:contents">
+          <div className="grid grid-cols-2 gap-6 text-center sm:gap-8 lg:contents lg:text-left">
           {/* Kurumsal Links */}
           <div className="lg:col-span-2">
             <h3 className="font-display text-[14px] font-bold tracking-[0.04em] text-white">
@@ -169,7 +169,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectService(service.id)}
-                    className="text-left text-[13.5px] text-emerald-100/75 transition-colors hover:text-[#22E575] cursor-pointer"
+                    className="text-center text-[13.5px] text-emerald-100/75 transition-colors hover:text-[#22E575] lg:text-left cursor-pointer"
                   >
                     {service.title}
                   </button>
@@ -179,7 +179,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={onOpenAllServices}
-                  className="text-left text-[13.5px] font-semibold text-[#22E575] transition-colors hover:text-white cursor-pointer"
+                  className="text-center text-[13.5px] font-semibold text-[#22E575] transition-colors hover:text-white lg:text-left cursor-pointer"
                 >
                   Tüm Hizmetler →
                 </button>
@@ -189,7 +189,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href="https://www.yesilay.org.tr/medya/web-siteleri/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-left text-[13.5px] font-semibold text-emerald-100/90 transition-colors hover:text-[#22E575]"
+                  className="text-center text-[13.5px] font-semibold text-emerald-100/90 transition-colors hover:text-[#22E575] lg:text-left"
                 >
                   Yeşilay Web Siteleri →
                 </a>
@@ -199,11 +199,11 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Contact & Legal */}
-          <div className="lg:col-span-3">
+          <div className="text-center lg:col-span-3 lg:text-left">
             <h3 className="font-display text-[13.5px] font-bold tracking-[0.04em] text-white">
               TÜRKİYE YEŞİLAY CEMİYETİ GENEL MERKEZİ
             </h3>
-            <p className="mt-4 text-[13.5px] leading-relaxed text-emerald-100/75">
+            <p className="mx-auto mt-4 max-w-sm text-[13.5px] leading-relaxed text-emerald-100/75 lg:mx-0">
               <span className="font-semibold text-white">Adres:</span> Türkiye Yeşilay Cemiyeti
               Sepetçiler Kasrı Kennedy Cad. No: 3 Sarayburnu PK: 34110 Fatih / İSTANBUL
             </p>
@@ -221,7 +221,7 @@ export const Footer: React.FC<FooterProps> = ({
               <span className="font-semibold text-[#22E575]">192</span>
             </p>
 
-            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-emerald-100/70">
+            <div className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-2 text-[13px] text-emerald-100/70 lg:justify-start">
               <button
                 type="button"
                 onClick={() => setLegalModal('kvkk')}
@@ -248,7 +248,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom Quiet Copyright Bar */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 sm:mt-14 sm:flex-row sm:items-center sm:pt-7">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-center sm:mt-14 sm:flex-row sm:pt-7 sm:text-left">
           <p className="text-[13px] text-emerald-100/65">
             © {new Date().getFullYear()} Yeşilay Teknoloji A.Ş. Tüm hakları saklıdır.
           </p>

@@ -458,20 +458,6 @@ export const EcosystemNetworkShowcase: React.FC = () => {
           aria-label="Paydaş kategorisi filtresi"
           className="grid w-full grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-center"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedQuadrant === null}
-            data-no-magnet
-            onClick={() => setSelectedQuadrant(null)}
-            className={`col-span-2 flex min-h-[40px] items-center justify-center rounded-xl px-4 py-2 text-[12.5px] font-bold transition-colors sm:col-span-1 sm:rounded-full cursor-pointer ${
-              selectedQuadrant === null
-                ? 'bg-[#04241C] text-[#22E575] shadow-[0_6px_16px_rgba(4,36,28,0.18)]'
-                : 'border border-emerald-950/10 bg-white text-[#3C544C] hover:border-[#0E7A43]/40'
-            }`}
-          >
-            Tüm Ekosistem (4)
-          </button>
           {QUADRANT_LIST.map((q) => {
             const isSelected = selectedQuadrant === q.id;
             return (

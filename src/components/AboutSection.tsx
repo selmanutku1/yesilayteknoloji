@@ -347,7 +347,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 </g>
               </svg>
 
-              <div className="relative z-10">
+              <div className="relative z-10 text-center lg:text-left">
                 <p className="text-[11px] font-semibold tracking-[0.18em] text-[#22E575]">
                   {currentMeta.anchorEyebrow}
                 </p>
@@ -363,7 +363,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                     currentMeta.anchorStat
                       ? 'mt-2 text-[13.5px] text-emerald-100/80 sm:text-[14px]'
                       : 'mt-4 text-[15px] text-emerald-50/90 sm:text-[16px]'
-                  } max-w-sm font-medium leading-relaxed`}
+                  } mx-auto max-w-sm font-medium leading-relaxed lg:mx-0`}
                 >
                   {currentMeta.anchorCaption}
                 </p>
@@ -376,7 +376,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 </div>
               </div>
 
-              <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-emerald-300/12 pt-4 sm:mt-8 sm:pt-5">
+              <div className="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-3 border-t border-emerald-300/12 pt-4 sm:mt-8 sm:pt-5 lg:justify-between">
                 <span className="text-[11px] font-semibold tracking-[0.12em] text-emerald-200/60 sm:text-[11.5px]">
                   YEŞİLAY TEKNOLOJİ A.Ş.
                 </span>
@@ -396,30 +396,32 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             {/* RIGHT PANEL: High-Contrast Rational Proof & Structured Commitments */}
             <div className="flex flex-col justify-between bg-white p-5 sm:p-9 lg:col-span-7 lg:p-10">
               <div>
-                <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.15em] text-[#0E7A43]">
-                  <ActiveChapterIcon className="h-4 w-4" />
-                  <span className="tabular-nums">
-                    {String(activeIndex + 1).padStart(2, '0')}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{currentTab.label.toLocaleUpperCase('tr-TR')}</span>
+                <div className="text-center lg:text-left">
+                  <div className="flex items-center justify-center gap-2.5 text-[12px] font-semibold tracking-[0.15em] text-[#0E7A43] lg:justify-start">
+                    <ActiveChapterIcon className="h-4 w-4" />
+                    <span className="tabular-nums">
+                      {String(activeIndex + 1).padStart(2, '0')}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{currentTab.label.toLocaleUpperCase('tr-TR')}</span>
+                  </div>
+
+                  <h3 className="mt-3.5 font-display text-[24px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#0D211B] sm:text-[30px] [text-wrap:balance]">
+                    {currentMeta.headlinePrefix}
+                    <span className="text-[#0E7A43]">
+                      {currentMeta.headlineHighlight}
+                    </span>
+                    {currentMeta.headlineSuffix}
+                  </h3>
+
+                  <p className="mt-4 text-[15px] leading-[1.78] text-[#425951] sm:text-[15.5px]">
+                    {currentTab.body}
+                  </p>
                 </div>
-
-                <h3 className="mt-3.5 font-display text-[24px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#0D211B] sm:text-[30px] [text-wrap:balance]">
-                  {currentMeta.headlinePrefix}
-                  <span className="text-[#0E7A43]">
-                    {currentMeta.headlineHighlight}
-                  </span>
-                  {currentMeta.headlineSuffix}
-                </h3>
-
-                <p className="mt-4 text-[15px] leading-[1.78] text-[#425951] sm:text-[15.5px]">
-                  {currentTab.body}
-                </p>
 
                 {/* Structured Commitment / Core Values Cards */}
                 <div className="mt-7">
-                  <p className="text-[11.5px] font-semibold tracking-[0.15em] text-[#5B7068]">
+                  <p className="text-center text-[11.5px] font-semibold tracking-[0.15em] text-[#5B7068] lg:text-left">
                     {currentMeta.pillarsEyebrow}
                   </p>
 
@@ -464,8 +466,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               </div>
 
               {/* Bottom Institutional Credibility Signature & Low-Friction CTA */}
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-emerald-950/8 pt-5">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] font-semibold text-[#4C625A]">
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4 border-t border-emerald-950/8 pt-5 lg:justify-between">
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[12px] font-semibold text-[#4C625A] lg:justify-start">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#0E7A43]" aria-hidden="true" />
                     ISO 27001 Disiplini

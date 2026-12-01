@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   Building2,
   Cpu,
@@ -12,7 +11,6 @@ import { EcosystemNetworkShowcase } from './EcosystemNetworkShowcase';
 import { PageHeaderSilhouette } from './PageHeaderSilhouette';
 
 interface CollaborationsPageProps {
-  onBackHome: () => void;
   onOpenContact: (subject?: string) => void;
 }
 
@@ -48,7 +46,6 @@ const COLLABORATION_AREAS = [
 ];
 
 export const CollaborationsPage: React.FC<CollaborationsPageProps> = ({
-  onBackHome,
   onOpenContact,
 }) => {
   return (
@@ -57,31 +54,16 @@ export const CollaborationsPage: React.FC<CollaborationsPageProps> = ({
       <section className="relative overflow-hidden bg-[#04241C] pt-24 pb-12 text-white sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20">
         <PageHeaderSilhouette variant="collaborations" />
         <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <nav
-            aria-label="Sayfa yolu"
-            className="flex flex-wrap items-center gap-2 text-[13px] text-emerald-100/75"
-          >
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="inline-flex items-center gap-1.5 font-medium text-emerald-100/85 transition-colors hover:text-[#22E575] cursor-pointer"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Anasayfa</span>
-            </button>
-            <span aria-hidden="true">/</span>
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[13px] text-emerald-100/75 lg:justify-start">
             <span className="font-semibold text-[#22E575]">İşbirliklerimiz</span>
-          </nav>
+          </div>
 
-          <div className="mt-5 flex flex-col justify-between gap-6 sm:mt-6 sm:gap-8 lg:flex-row lg:items-end">
+          <div className="mt-4 flex flex-col items-center justify-between gap-6 text-center sm:mt-6 sm:gap-8 lg:flex-row lg:items-end lg:text-left">
             <div className="max-w-3xl">
-              <p className="text-[11.5px] font-semibold tracking-[0.16em] text-[#22E575] sm:text-[12.5px] sm:tracking-[0.18em]">
-                YEŞİLAY TEKNOLOJİ A.Ş. · İŞBİRLİKLERİMİZ
-              </p>
-              <h1 className="mt-2.5 font-display text-[28px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:mt-3 sm:text-[42px] lg:text-[48px] [text-wrap:balance]">
+              <h1 className="font-display text-[28px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:text-[42px] lg:text-[48px] [text-wrap:balance]">
                 Daha sağlıklı bir toplum için yeni işbirliklerine açığız
               </h1>
-              <p className="mt-3.5 max-w-2xl text-[15px] leading-[1.68] text-emerald-50/85 sm:mt-4 sm:text-[16.5px] sm:leading-[1.7]">
+              <p className="mx-auto mt-3.5 max-w-2xl text-[15px] leading-[1.68] text-emerald-50/85 sm:mt-4 sm:text-[16.5px] sm:leading-[1.7] lg:mx-0">
                 Yeşilay’ın bir asırlık iyilik ve sağlıklı yaşam vizyonunu teknolojiyle büyütüyor; kamu kurumları, üniversiteler, federasyonlar ve teknoloji paydaşlarıyla ortak projeler üretiyoruz.
               </p>
             </div>
@@ -89,7 +71,7 @@ export const CollaborationsPage: React.FC<CollaborationsPageProps> = ({
             <button
               type="button"
               onClick={() => onOpenContact('Kurumsal İşbirliği Talebi')}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#22E575] px-6 py-3.5 text-[14.5px] font-bold text-[#04241C] shadow-[0_10px_28px_rgba(34,229,117,0.28)] transition-colors hover:bg-[#38EE86] whitespace-nowrap shrink-0 cursor-pointer sm:w-auto sm:self-start sm:px-7 lg:self-end"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#22E575] px-6 py-3.5 text-[14.5px] font-bold text-[#04241C] shadow-[0_10px_28px_rgba(34,229,117,0.28)] transition-colors hover:bg-[#38EE86] whitespace-nowrap shrink-0 cursor-pointer sm:w-auto sm:px-7 lg:self-end"
             >
               <span>İşbirliği Başvurusu Yapın</span>
               <ArrowRight className="h-4 w-4" />
@@ -101,7 +83,7 @@ export const CollaborationsPage: React.FC<CollaborationsPageProps> = ({
       {/* Four-Quadrant Orbital Ecosystem Showcase (Kamu · Toplum · Akademi · Özel Sektör) */}
       <section className="border-b border-emerald-950/8 bg-[#F6FAF7] py-7 sm:py-8 lg:py-6">
         <div className="mx-auto max-w-[1140px] px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-end">
+          <div className="flex flex-col items-center justify-between gap-2.5 text-center sm:flex-row sm:items-end sm:text-left">
             <div className="max-w-xl">
               <p className="text-[11px] font-semibold tracking-[0.15em] text-[#0E7A43] sm:text-[10.5px]">
                 PAYDAŞ EKOSİSTEMİMİZ
@@ -124,7 +106,7 @@ export const CollaborationsPage: React.FC<CollaborationsPageProps> = ({
       {/* Concise Collaboration Areas */}
       <section className="bg-white py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <div className="max-w-2xl">
+          <div className="mx-auto max-w-2xl text-center sm:mx-0 sm:text-left">
             <p className="text-[12px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[12.5px]">
               ORTAKLIK ALANLARIMIZ
             </p>
@@ -172,9 +154,9 @@ export const CollaborationsPage: React.FC<CollaborationsPageProps> = ({
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
           <div className="relative overflow-hidden rounded-3xl bg-[#04241C] p-6 text-white sm:p-11">
             <PageHeaderSilhouette variant="collaborations" subtle />
-            <div className="relative z-10 flex flex-col items-start justify-between gap-6 sm:gap-7 lg:flex-row lg:items-center">
+            <div className="relative z-10 flex flex-col items-center justify-between gap-6 text-center sm:gap-7 lg:flex-row lg:items-center lg:text-left">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.16em] text-[#22E575] sm:text-[12px]">
+                <div className="inline-flex items-center justify-center gap-2 text-[11.5px] font-semibold tracking-[0.16em] text-[#22E575] sm:text-[12px] lg:justify-start">
                   <Handshake className="h-4 w-4" />
                   <span>YENİ İŞBİRLİKLERİNE AÇIĞIZ</span>
                 </div>

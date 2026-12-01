@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import turkeyBysMap from '../assets/images/turkey_bys_transparent.png';
 import { PROJECTS } from '../data/siteData';
 import { PageHeaderSilhouette } from './PageHeaderSilhouette';
 import { ProjectVisualBanner, StorePlatformIcon } from './ProductVisuals';
 
 interface AllProductsPageProps {
-  onBackHome: () => void;
   onOpenProduct: (productId: string) => void;
   onRequestDemo: (subject: string) => void;
 }
@@ -62,7 +61,6 @@ const COLLAGE_TILES: CollageTileConfig[] = [
 ];
 
 export const AllProductsPage: React.FC<AllProductsPageProps> = ({
-  onBackHome,
   onOpenProduct,
   onRequestDemo,
 }) => {
@@ -100,36 +98,24 @@ export const AllProductsPage: React.FC<AllProductsPageProps> = ({
       <section className="relative overflow-hidden bg-[#04241C] pt-24 pb-10 text-white sm:pt-30 sm:pb-14 lg:pt-34 lg:pb-16">
         <PageHeaderSilhouette variant="services" subtle />
         <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <nav
-            aria-label="Sayfa yolu"
-            className="flex flex-wrap items-center gap-2 text-[12.5px] text-emerald-100/75 sm:text-[13px]"
-          >
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="inline-flex items-center gap-1.5 font-medium text-emerald-100/85 transition-colors hover:text-[#22E575] cursor-pointer"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Anasayfa</span>
-            </button>
-            <span aria-hidden="true">/</span>
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[12.5px] text-emerald-100/75 sm:text-[13px] lg:justify-start">
             <span className="font-semibold text-[#22E575]">Ürünlerimiz</span>
-          </nav>
+          </div>
 
           <div className="mt-5 grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy & Primary CTA */}
-            <div className="lg:col-span-6">
+            <div className="text-center lg:col-span-6 lg:text-left">
               <p className="text-[11.5px] font-semibold tracking-[0.16em] text-[#22E575] sm:text-[12.5px] sm:tracking-[0.18em]">
                 YEŞİLAY TEKNOLOJİ A.Ş. · ÜRÜN AİLESİ
               </p>
               <h1 className="mt-2.5 font-display text-[28px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:mt-3 sm:text-[42px] lg:text-[46px] [text-wrap:balance]">
                 Tüm Ürünlerimiz ve Dijital Platformlarımız
               </h1>
-              <p className="mt-3.5 max-w-xl text-[15px] leading-[1.68] text-emerald-50/85 sm:mt-4 sm:text-[16px] sm:leading-[1.7]">
+              <p className="mx-auto mt-3.5 max-w-xl text-[15px] leading-[1.68] text-emerald-50/85 sm:mt-4 sm:text-[16px] sm:leading-[1.7] lg:mx-0">
                 Sağlıklı yaşam, gönüllülük, danışmanlık ve kurumsal yönetim süreçleri için geliştirdiğimiz mobil uygulamaları ve web platformlarını keşfedin.
               </p>
 
-              <div className="mt-6 sm:mt-7">
+              <div className="mt-6 flex justify-center sm:mt-7 lg:justify-start">
                 <button
                   type="button"
                   onClick={() => onRequestDemo('Ürünlerimiz Hakkında Kurumsal Bilgi')}
@@ -280,7 +266,7 @@ export const AllProductsPage: React.FC<AllProductsPageProps> = ({
       {/* Products Grid */}
       <section className="bg-[#F6FAF7] py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <div>
+          <div className="text-center sm:text-left">
             <p className="text-[12px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[12.5px]">
               ÜRÜN KATALOĞUMUZ
             </p>

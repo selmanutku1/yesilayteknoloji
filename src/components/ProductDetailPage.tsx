@@ -1,12 +1,11 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { PROJECTS, ProjectItem } from '../data/siteData';
 import { PageHeaderSilhouette } from './PageHeaderSilhouette';
 import { ProjectVisualBanner, StorePlatformIcon } from './ProductVisuals';
 
 interface ProductDetailPageProps {
   product: ProjectItem;
-  onBackHome: () => void;
   onOpenAllProducts: () => void;
   onOpenProduct: (productId: string) => void;
   onRequestDemo: (productTitle: string) => void;
@@ -14,7 +13,6 @@ interface ProductDetailPageProps {
 
 export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   product,
-  onBackHome,
   onOpenAllProducts,
   onOpenProduct,
   onRequestDemo,
@@ -29,16 +27,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
         <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
           {/* Breadcrumb */}
-          <nav aria-label="Sayfa yolu" className="flex flex-wrap items-center gap-2 text-[12.5px] text-emerald-100/75 sm:text-[13px]">
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="inline-flex items-center gap-1.5 font-medium text-emerald-100/85 transition-colors hover:text-[#22E575] cursor-pointer"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Anasayfa</span>
-            </button>
-            <span aria-hidden="true">/</span>
+          <nav aria-label="Sayfa yolu" className="flex flex-wrap items-center justify-center gap-2 text-[12.5px] text-emerald-100/75 sm:text-[13px] lg:justify-start">
             <button
               type="button"
               onClick={onOpenAllProducts}
@@ -51,8 +40,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </nav>
 
           <div className="mt-6 grid grid-cols-1 gap-8 sm:mt-8 sm:gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2.5 text-[12.5px] font-semibold text-[#22E575] sm:text-[13px]">
+            <div className="text-center lg:col-span-7 lg:text-left">
+              <div className="flex flex-wrap items-center justify-center gap-2.5 text-[12.5px] font-semibold text-[#22E575] sm:text-[13px] lg:justify-start">
                 <span>{product.category}</span>
                 <span aria-hidden="true" className="text-white/35">
                   ·
@@ -64,7 +53,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 {product.title}
               </h1>
 
-              <p className="mt-3.5 max-w-2xl text-[15px] leading-[1.68] text-emerald-50/90 sm:mt-4 sm:text-[16.5px] sm:leading-[1.7]">
+              <p className="mx-auto mt-3.5 max-w-2xl text-[15px] leading-[1.68] text-emerald-50/90 sm:mt-4 sm:text-[16.5px] sm:leading-[1.7] lg:mx-0">
                 {product.summary}
               </p>
 
@@ -73,7 +62,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 <div className="text-[11px] font-semibold tracking-[0.14em] text-emerald-100/70 sm:text-[11.5px]">
                   UYGULAMAYI İNDİRİN VEYA ERİŞİN
                 </div>
-                <div className="mt-3 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 lg:justify-start">
                   {product.downloadLinks.map((link) => (
                     <a
                       key={`hero-${product.id}-${link.platform}`}
@@ -138,12 +127,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </div>
 
               <div>
-                <p className="text-[12px] font-bold tracking-[0.12em] text-[#0E7A43] sm:text-[12.5px]">
-                  ÖLÇÜLEN ETKİ VE KAZANIMLAR
-                </p>
-                <h2 className="mt-2 font-display text-[23px] font-extrabold text-[#0D211B] sm:text-[26px]">
-                  Sahada kanıtlanmış sonuçlar
-                </h2>
+                <div className="text-center lg:text-left">
+                  <p className="text-[12px] font-bold tracking-[0.12em] text-[#0E7A43] sm:text-[12.5px]">
+                    ÖLÇÜLEN ETKİ VE KAZANIMLAR
+                  </p>
+                  <h2 className="mt-2 font-display text-[23px] font-extrabold text-[#0D211B] sm:text-[26px]">
+                    Sahada kanıtlanmış sonuçlar
+                  </h2>
+                </div>
                 <ul className="mt-5 space-y-3">
                   {product.outcomes.map((outcome) => (
                     <li
@@ -210,12 +201,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       {/* Other Products Directory */}
       <section className="border-t border-emerald-950/8 bg-[#F6FAF7] py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <p className="text-[12px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[12.5px]">
-            YEŞİLAY TEKNOLOJİ ÜRÜN AİLESİ
-          </p>
-          <h2 className="mt-2 font-display text-[23px] font-extrabold text-[#0D211B] sm:text-[26px]">
-            Diğer Ürünlerimizi Keşfedin
-          </h2>
+          <div className="text-center sm:text-left">
+            <p className="text-[12px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[12.5px]">
+              YEŞİLAY TEKNOLOJİ ÜRÜN AİLESİ
+            </p>
+            <h2 className="mt-2 font-display text-[23px] font-extrabold text-[#0D211B] sm:text-[26px]">
+              Diğer Ürünlerimizi Keşfedin
+            </h2>
+          </div>
 
           <div className="interactive-spotlight-grid mt-6 grid grid-cols-1 gap-3.5 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
             {otherProducts.map((item) => (

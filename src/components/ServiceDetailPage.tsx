@@ -24,7 +24,6 @@ import { PageHeaderSilhouette } from './PageHeaderSilhouette';
 
 interface ServiceDetailPageProps {
   service: ServiceItem;
-  onBackHome: () => void;
   onOpenAllServices: () => void;
   onOpenService: (serviceId: string) => void;
   onOpenProduct: (productId: string) => void;
@@ -80,7 +79,6 @@ const ServiceHeroIcon: React.FC<{ iconKey: ServiceIconKey }> = ({ iconKey }) => 
 
 export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   service,
-  onBackHome,
   onOpenAllServices,
   onOpenService,
   onOpenProduct,
@@ -101,16 +99,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
 
         <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
           {/* Breadcrumb */}
-          <nav aria-label="Sayfa yolu" className="flex flex-wrap items-center gap-2 text-[12.5px] text-emerald-100/75 sm:text-[13px]">
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="inline-flex items-center gap-1.5 font-medium text-emerald-100/85 transition-colors hover:text-[#22E575] cursor-pointer"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Anasayfa</span>
-            </button>
-            <span aria-hidden="true">/</span>
+          <nav aria-label="Sayfa yolu" className="flex flex-wrap items-center justify-center gap-2 text-[12.5px] text-emerald-100/75 sm:text-[13px] lg:justify-start">
             <button
               type="button"
               onClick={onOpenAllServices}
@@ -123,8 +112,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           </nav>
 
           <div className="mt-6 grid grid-cols-1 gap-7 sm:mt-8 sm:gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-3">
+            <div className="text-center lg:col-span-8 lg:text-left">
+              <div className="inline-flex items-center justify-center gap-3 lg:justify-start">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#22E575]/25 bg-[#22E575]/10 sm:h-12 sm:w-12 sm:rounded-2xl">
                   <ServiceHeroIcon iconKey={service.iconKey} />
                 </span>
@@ -136,11 +125,11 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               <h1 className="mt-4 font-display text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:mt-5 sm:text-[44px] lg:text-[50px] [text-wrap:balance]">
                 {service.title}
               </h1>
-              <p className="mt-3.5 max-w-2xl text-[15px] leading-[1.68] text-emerald-50/90 sm:mt-4 sm:text-[17px] sm:leading-[1.7]">
+              <p className="mx-auto mt-3.5 max-w-2xl text-[15px] leading-[1.68] text-emerald-50/90 sm:mt-4 sm:text-[17px] sm:leading-[1.7] lg:mx-0">
                 {service.tagline}
               </p>
 
-              <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <div className="mt-6 flex flex-col justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:justify-start">
                 <button
                   type="button"
                   onClick={() => onRequestProposal(service.title)}
@@ -161,7 +150,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
 
             {/* Quantified Impact Summary Card */}
             <div className="lg:col-span-4">
-              <div className="rounded-2xl border border-white/12 bg-white/[0.05] p-5 backdrop-blur-sm sm:rounded-3xl sm:p-7">
+              <div className="rounded-2xl border border-white/12 bg-white/[0.05] p-5 text-center backdrop-blur-sm sm:rounded-3xl sm:p-7 lg:text-left">
                 <div className="text-[11.5px] font-semibold tracking-[0.14em] text-[#22E575] sm:text-[12px]">
                   ÖLÇÜLEN ETKİ
                 </div>
@@ -182,15 +171,17 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-[12.5px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[13px]">
-                ÇÖZÜM YAKLAŞIMIMIZ
-              </p>
-              <h2 className="mt-2.5 font-display text-[25px] font-extrabold leading-tight text-[#0D211B] sm:mt-3 sm:text-[34px]">
-                {service.title} kapsamında neler sunuyoruz?
-              </h2>
-              <p className="mt-3.5 text-[15px] leading-[1.72] text-[#455B53] sm:mt-4 sm:text-[16px] sm:leading-[1.75]">
-                {service.description}
-              </p>
+              <div className="text-center lg:text-left">
+                <p className="text-[12.5px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[13px]">
+                  ÇÖZÜM YAKLAŞIMIMIZ
+                </p>
+                <h2 className="mt-2.5 font-display text-[25px] font-extrabold leading-tight text-[#0D211B] sm:mt-3 sm:text-[34px]">
+                  {service.title} kapsamında neler sunuyoruz?
+                </h2>
+                <p className="mt-3.5 text-[15px] leading-[1.72] text-[#455B53] sm:mt-4 sm:text-[16px] sm:leading-[1.75]">
+                  {service.description}
+                </p>
+              </div>
 
               <div className="mt-9">
                 <h3 className="text-[13px] font-bold tracking-[0.08em] text-[#0D211B]">
@@ -264,7 +255,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
       {/* Delivery Methodology */}
       <section className="border-y border-emerald-950/6 bg-[#F6FAF7] py-12 sm:py-16 lg:py-22">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <div className="max-w-2xl">
+          <div className="mx-auto max-w-2xl text-center sm:mx-0 sm:text-left">
             <p className="text-[12.5px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[13px]">
               ÇALIŞMA METODOLOJİMİZ
             </p>
@@ -297,7 +288,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
       {/* Related Products + Sibling Services Navigation */}
       <section className="bg-white py-12 sm:py-16 lg:py-22">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:items-end sm:text-left">
             <div>
               <p className="text-[12px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[12.5px]">
                 BU YETKİNLİKLE GELİŞTİRİLEN ÜRÜNLERDEN BAZILARI

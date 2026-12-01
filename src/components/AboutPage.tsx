@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   BarChart3,
   Compass,
@@ -15,7 +14,6 @@ import { AboutSection } from './AboutSection';
 import { PageHeaderSilhouette } from './PageHeaderSilhouette';
 
 interface AboutPageProps {
-  onBackHome: () => void;
   onOpenAllServices: () => void;
   onOpenContact: () => void;
 }
@@ -57,7 +55,6 @@ const MILESTONES = [
 ];
 
 export const AboutPage: React.FC<AboutPageProps> = ({
-  onBackHome,
   onOpenAllServices,
   onOpenContact,
 }) => {
@@ -67,34 +64,22 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       <section className="relative overflow-hidden bg-[#04241C] pt-24 pb-12 text-white sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20">
         <PageHeaderSilhouette variant="heritage" />
         <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          {/* Breadcrumb */}
-          <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-emerald-100/75 sm:text-[13px]">
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="inline-flex items-center gap-1.5 font-medium text-emerald-100/85 transition-colors hover:text-[#22E575] cursor-pointer"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Anasayfa</span>
-            </button>
-            <span aria-hidden="true">/</span>
+          {/* Page Label */}
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[12.5px] text-emerald-100/75 sm:text-[13px] lg:justify-start">
             <span className="font-semibold text-[#22E575]">Hakkımızda</span>
           </div>
 
           <div className="mt-5 grid grid-cols-1 items-end gap-7 sm:mt-6 sm:gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <p className="text-[11.5px] font-semibold tracking-[0.16em] text-[#22E575] sm:text-[12.5px] sm:tracking-[0.18em]">
-                KURUMSAL KİMLİK · YEŞİLAY TEKNOLOJİ A.Ş.
-              </p>
-              <h1 className="mt-2.5 font-display text-[28px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:mt-3 sm:text-[42px] lg:text-[48px] [text-wrap:balance]">
+            <div className="text-center lg:col-span-8 lg:text-left">
+              <h1 className="font-display text-[28px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:text-[42px] lg:text-[48px] [text-wrap:balance]">
                 İnsan odaklı teknolojiyle daha sağlıklı ve güçlü bir gelecek
               </h1>
-              <p className="mt-3.5 max-w-2xl text-[15px] leading-[1.68] text-emerald-50/85 sm:mt-5 sm:text-[16.5px] sm:leading-[1.7]">
+              <p className="mx-auto mt-3.5 max-w-2xl text-[15px] leading-[1.68] text-emerald-50/85 sm:mt-5 sm:text-[16.5px] sm:leading-[1.7] lg:mx-0">
                 Yeşilay Teknoloji A.Ş., Türkiye Yeşilay Cemiyeti’nin köklü toplumsal misyonunu modern yazılım mühendisliği, veri analitiği ve yüksek güvenlikli bulut altyapılarıyla birleştiren teknoloji şirketidir.
               </p>
             </div>
 
-            <div className="lg:col-span-4 lg:flex lg:justify-end">
+            <div className="flex justify-center lg:col-span-4 lg:justify-end">
               <button
                 type="button"
                 onClick={onOpenContact}
@@ -107,7 +92,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </div>
 
           {/* Institutional Key Metrics Strip */}
-          <div className="mt-9 grid grid-cols-2 gap-5 border-t border-white/12 pt-6 sm:mt-12 sm:gap-6 sm:pt-8 lg:grid-cols-4">
+          <div className="mt-9 grid grid-cols-2 gap-5 border-t border-white/12 pt-6 text-center sm:mt-12 sm:gap-6 sm:pt-8 lg:grid-cols-4 lg:text-left">
             {HERO_STATS.map((stat) => (
               <div key={stat.id}>
                 <div className="font-display text-[26px] font-extrabold leading-none text-[#22E575] tabular-nums sm:text-[34px]">
@@ -166,7 +151,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* Milestones & Transformation Timeline */}
       <section className="bg-white py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:items-end sm:text-left">
             <div className="max-w-2xl">
               <p className="text-[12px] font-semibold tracking-[0.14em] text-[#0E7A43] sm:text-[12.5px]">
                 YOLCULUĞUMUZ
@@ -205,9 +190,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </div>
 
           {/* Closing Institutional CTA Band */}
-          <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#04241C] p-6 text-white sm:mt-16 sm:rounded-3xl sm:p-10 lg:flex-row lg:items-center">
+          <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl bg-[#04241C] p-6 text-center text-white sm:mt-16 sm:rounded-3xl sm:p-10 lg:flex-row lg:items-center lg:text-left">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.16em] text-[#22E575] sm:text-[12px]">
+              <div className="inline-flex items-center justify-center gap-2 text-[11.5px] font-semibold tracking-[0.16em] text-[#22E575] sm:text-[12px] lg:justify-start">
                 <Compass className="h-4 w-4" />
                 <span>KURUMSAL İŞ BİRLİĞİ</span>
               </div>
